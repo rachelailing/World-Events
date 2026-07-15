@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>World Historical Events Timeline</title>
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Load D3.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+
+<body>
+
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">World Events Explorer</p>
+            <h1>Interactive Historical Timeline</h1>
+            <p class="intro">
+                Explore major world events across BCE and CE, filter by country or event type, and hover over each point for details.
+            </p>
+        </header>
+
+        <!-- Task 7: Summary dashboard -->
+        <section id="summary-dashboard" class="summary-dashboard" aria-label="Summary dashboard">
+            <div class="summary-card">
+                <span class="summary-label">Total visible events</span>
+                <strong id="stat-total-events">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">Earliest event year</span>
+                <strong id="stat-earliest-year">-</strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">Latest event year</span>
+                <strong id="stat-latest-year">-</strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">Countries represented</span>
+                <strong id="stat-country-count">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">Event types</span>
+                <strong id="stat-type-count">0</strong>
+            </div>
+        </section>
+
+        <!-- Task 4: Search Box + Task 5: Filter Controls -->
+        <div class="controls">
+
+            <!-- Task 4: Search by incident name -->
+            <div class="control-group">
+                <label for="search-input">Search Event</label>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="e.g. World War, Revolution..."
+                >
+            </div>
+
+            <!-- Task 5: Filter by Country -->
+            <div class="control-group">
+                <label for="filter-country">Country</label>
+                <select id="filter-country">
+                    <option value="All">All Countries</option>
+                </select>
+            </div>
+
+            <!-- Task 5: Filter by Event Type -->
+            <div class="control-group">
+                <label for="filter-type">Event Type</label>
+                <select id="filter-type">
+                    <option value="All">All Types</option>
+                </select>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="control-group">
+                <label>&nbsp;</label>
+                <button id="btn-reset">Reset</button>
+            </div>
+
+        </div>
+
+        <!-- Year Range Filter -->
+        <div class="controls">
+
+            <div class="control-group">
+                <label for="year-min">Year From (BCE: -)</label>
+                <input
+                    type="number"
+                    id="year-min"
+                    placeholder="e.g. -500"
+                >
+            </div>
+
+            <div class="control-group">
+                <label for="year-max">Year To (BCE: -)</label>
+                <input
+                    type="number"
+                    id="year-max"
+                    placeholder="e.g. 2000"
+                >
+            </div>
+
+            <div class="control-group">
+                <label>&nbsp;</label>
+                <button id="btn-year-apply">Apply Range</button>
+            </div>
+
+        </div>
+
+        <!-- Task 6: Color legend -->
+        <div id="legend"></div>
+
+        <!-- Timeline renders here -->
+        <div id="timeline"></div>
+
+        <div id="tooltip" class="tooltip"></div>
+    </main>
+
+    <!-- Load JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

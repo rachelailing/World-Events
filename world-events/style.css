@@ -1,0 +1,342 @@
+/* ==========================
+   Global Styles
+========================== */
+* {
+    box-sizing: border-box;
+}
+
+/* ==========================
+   Body
+========================== */
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    color: #1f2937;
+}
+
+/* ==========================
+   Main Container
+========================== */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================
+   Page Header
+========================== */
+.page-header {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.eyebrow {
+    margin: 0 0 8px 0;
+    color: #1a73e8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    color: #111827;
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+.intro {
+    max-width: 760px;
+    margin: 10px 0 0 0;
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==========================
+   Timeline SVG Container
+========================== */
+#timeline {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* ==========================
+   Axis Styles
+========================== */
+.axis text {
+    font-size: 12px;
+    fill: #5f7187;
+}
+
+.axis line,
+.axis path {
+    stroke: #6b7280;
+}
+
+.axis path {
+    stroke-width: 1.4;
+}
+
+.axis-title {
+    fill: #1f2937;
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.grid-lines line {
+    stroke: #d8e0ea;
+    stroke-dasharray: 3, 5;
+    stroke-width: 1;
+}
+
+/* ==========================
+   Timeline Horizontal Line
+========================== */
+.timeline-line {
+    stroke: #9ca3af;
+    stroke-width: 2;
+}
+
+/* ==========================
+   Event Circles
+========================== */
+.event-circle {
+    stroke: white;
+    stroke-width: 1;
+    cursor: pointer;
+    transition: r 0.2s ease;
+}
+
+.event-circle:hover {
+    stroke-width: 2;
+}
+
+/* ==========================
+   Connector Lines
+========================== */
+.event-line {
+    stroke: #9ca3af;
+    stroke-width: 1;
+    stroke-dasharray: 4, 3;
+}
+
+/* ==========================
+   Event Labels
+========================== */
+.event-label {
+    font-size: 11px;
+    fill: #1f2937;
+    text-anchor: middle;
+    font-weight: 600;
+}
+
+/* ==========================
+   Year Labels (below axis)
+========================== */
+.date-label {
+    font-size: 10px;
+    fill: #6b7280;
+    text-anchor: middle;
+}
+
+/* ==========================
+   Tooltip
+========================== */
+.tooltip {
+    display: none;
+    position: absolute;
+    background: #1f2937;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    max-width: 260px;
+    line-height: 1.6;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+}
+
+/* ==========================
+   Controls Bar (Search + Filters)
+========================== */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    padding: 16px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.control-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Search input and dropdowns */
+.control-group input,
+.control-group select {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1f2937;
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.control-group input:focus,
+.control-group select:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+/* Reset + Apply Range buttons */
+#btn-reset,
+#btn-year-apply {
+    padding: 8px 18px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#btn-reset:hover,
+#btn-year-apply:hover {
+    background-color: #1558b0;
+}
+
+/* No-results message */
+.no-results {
+    text-align: center;
+    color: #9ca3af;
+    padding: 40px 0;
+    font-size: 15px;
+}
+
+/* ==========================
+   Task 6: Color Legend
+========================== */
+#legend {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.legend-title {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+}
+
+.legend-label {
+    font-size: 13px;
+    color: #374151;
+}
+
+/* ==========================
+   Task 7: Summary Dashboard
+========================== */
+.summary-dashboard {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.summary-card {
+    min-height: 82px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.summary-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.summary-card strong {
+    color: #111827;
+    font-size: 24px;
+    line-height: 1.15;
+}
+
+@media (max-width: 900px) {
+    .summary-dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 16px;
+    }
+
+    .summary-dashboard {
+        grid-template-columns: 1fr;
+    }
+}
